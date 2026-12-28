@@ -37,33 +37,65 @@
     ids.forEach(id => io.observe(document.getElementById(id)));
   })();
 
-  /* ---------- projects: star counts refresh from GitHub when reachable ---------- */
+  /* fetch JSON, giving up after a few seconds so a loading state never hangs */
+  async function getJSON(url, ms = 8000) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctl.signal });
+      if (!res.ok) throw new Error(res.status);
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  /* ---------- projects: star counts refresh from GitHub; the built-in numbers stay when it is unreachable ---------- */
   (async function () {
-    for (const card of document.querySelectorAll('[data-repo]')) {
+    const results = await Promise.all([...document.querySelectorAll('[data-repo]')].map(async card => {
+      const el = card.querySelector('[data-field="stars"]');
+      if (!el) return true;
+      el.classList.add('loading');
       try {
-        const res = await fetch('https://api.github.com/repos/' + card.dataset.repo);
-        if (!res.ok) continue;
-        const r = await res.json();
-        const el = card.querySelector('[data-field="stars"]');
-        if (el) el.textContent = r.stargazers_count;
-      } catch {}
-    }
+        const n = (await getJSON('https://api.github.com/repos/' + card.dataset.repo)).stargazers_count;
+        if (!Number.isInteger(n)) throw new Error('no count');
+        el.textContent = n;
+        return true;
+      } catch { return false; } finally { el.classList.remove('loading'); }
+    }));
+    const note = document.getElementById('stars-note');
+    if (note && note.dataset.asof && results.includes(false)) { note.textContent = t('stars_failed', { date: note.dataset.asof }); note.hidden = false; }
   })();
 
   /* ---------- activity calendars, GitHub style, from data/<source>.json ---------- */
   const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const iso = d => d.toISOString().slice(0, 10);
   const level = n => n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 5 ? 3 : 4;
-  document.querySelectorAll('.heat[data-source]').forEach(async box => {
+  document.querySelectorAll('.heat[data-source]').forEach(box => {
     const what = box.dataset.what;                     // submissions | contributions
     const grid = box.querySelector('.heat-grid'), months = box.querySelector('.heat-months');
     const years = box.querySelector('.years'), summary = box.querySelector('.heat-summary'), note = box.querySelector('.heat-note');
     let data;
-    try {
-      const res = await fetch(ROOT + 'data/' + box.dataset.source + '.json');
-      if (!res.ok) throw new Error(res.status);
-      data = await res.json();
-    } catch { summary.textContent = t('heat_failed'); return; }
+    async function load() {
+      box.classList.remove('failed');
+      box.classList.add('loading');
+      box.setAttribute('aria-busy', 'true');
+      grid.innerHTML = '<i class="c"></i>'.repeat(53 * 7);   // skeleton, same size as a year
+      summary.textContent = t('heat_loading');
+      note.textContent = '';
+      try {
+        data = await getJSON(ROOT + 'data/' + box.dataset.source + '.json');
+        if (!data.calendar || !data.years || !data.years.length) throw new Error('no data');
+        show();
+      } catch { fail(); }
+      box.classList.remove('loading');
+      box.removeAttribute('aria-busy');
+    }
+    function fail() {
+      box.classList.add('failed');
+      summary.textContent = t('heat_failed');
+      const retry = document.createElement('button'), link = document.createElement('a');
+      retry.type = 'button'; retry.textContent = t('heat_retry'); retry.addEventListener('click', load);
+      link.href = box.dataset.profile; link.textContent = t('heat_profile', { name: box.querySelector('.heat-name').textContent });
+      note.replaceChildren(retry, link);
+    }
     // en: one / many. uk: one (1, 21…), few (2–4, 22–24…), many (the rest)
     const plural = (n, one, many) => {
       if (LANG !== 'uk') return n === 1 ? t(one) : t(many);
@@ -92,15 +124,18 @@
       summary.textContent = t('heat_summary', { n: total, what: whatOf(total), year, days: active, daysword: plural(active, 'day', 'days') });
       years.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.year == year));
     }
-    const allN = Object.values(data.calendar).reduce((a, y) => a + Object.values(y).reduce((s, n) => s + n, 0), 0);
-    const allD = Object.values(data.calendar).reduce((a, y) => a + Object.keys(y).length, 0);
-    note.textContent = t('heat_note', { n: allN, what: whatOf(allN), days: allD, from: data.years[0], date: data.fetched });
-    years.innerHTML = data.years.map(y => {
-      const n = Object.values(data.calendar[y] || {}).reduce((a, b) => a + b, 0);
-      return '<button type="button" role="tab" data-year="' + y + '">' + y + '<small>' + n + '</small></button>';
-    }).join('');
+    function show() {
+      const allN = Object.values(data.calendar).reduce((a, y) => a + Object.values(y).reduce((s, n) => s + n, 0), 0);
+      const allD = Object.values(data.calendar).reduce((a, y) => a + Object.keys(y).length, 0);
+      note.textContent = t('heat_note', { n: allN, what: whatOf(allN), days: allD, from: data.years[0], date: data.fetched });
+      years.innerHTML = data.years.map(y => {
+        const n = Object.values(data.calendar[y] || {}).reduce((a, b) => a + b, 0);
+        return '<button type="button" role="tab" data-year="' + y + '">' + y + '<small>' + n + '</small></button>';
+      }).join('');
+      render(data.years[data.years.length - 1]);
+    }
     years.addEventListener('click', e => { const b = e.target.closest('button'); if (b) render(+b.dataset.year); });
-    render(data.years[data.years.length - 1]);
+    load();
   });
 
   /* ---------- command palette, Ctrl+K ---------- */
@@ -155,8 +190,13 @@
     if (opener) opener.addEventListener('click', open);
   })();
 
+  /* ---------- copy buttons (email); without clipboard access the toast shows the value itself ---------- */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast(t('copied')); } catch { toast(b.dataset.copy); }
+  }));
+
   function toast(msg) {
-    const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
+    const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('in'));
     setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 300); }, 1800);
   }

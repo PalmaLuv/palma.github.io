@@ -8,6 +8,7 @@
   "site": "https://palmaluv.github.io/palma.github.io/",
   "repo": "https://github.com/PalmaLuv/palma.github.io",
   "email": null,
+  "telegram": null,
   "links": [
     { "label": "GitHub", "url": "https://github.com/PalmaLuv", "icon": "github" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/palmaluv/", "icon": "linkedin" },
@@ -18,16 +19,16 @@
     "uk": ["Бекенд на .NET,", "дані в", "SQL Server."]
   },
   "intro": {
-    "en": "Two years of commercial T-SQL at Medical Plaza, a clinic network in Dnipro. C#, ASP.NET and WPF since 2020.",
-    "uk": "Два роки комерційного T-SQL у Medical Plaza, мережі клінік у Дніпрі. C#, ASP.NET і WPF з 2020 року."
+    "en": "Commercial T-SQL since 2022 at Medical Plaza, a clinic network in Dnipro. C#, ASP.NET and WPF since 2020.",
+    "uk": "Комерційний T-SQL з 2022 року у Medical Plaza, мережі клінік у Дніпрі. C#, ASP.NET і WPF з 2020 року."
   },
   "about": {
     "en": [
-      "I write backend code in C# and keep the data behind it in order in MS SQL Server. For the last two years that has been commercial T-SQL at Medical Plaza: stored procedures, data integrity, and the REST integrations around them.",
+      "I write backend code in C# and keep the data behind it in order in MS SQL Server. Since 2022 that has been commercial T-SQL at Medical Plaza: stored procedures, data integrity, and the REST integrations around them.",
       "On the .NET side I have built with ASP.NET, WPF and WinForms since 2020, in study projects and my own tools. I like APIs that are boring to call and schemas that do not surprise anyone."
     ],
     "uk": [
-      "Пишу бекенд на C# і тримаю дані в порядку в MS SQL Server. Останні два роки — комерційний T-SQL у Medical Plaza: збережені процедури, цілісність даних і REST-інтеграції навколо них.",
+      "Пишу бекенд на C# і тримаю дані в порядку в MS SQL Server. З 2022 року — комерційний T-SQL у Medical Plaza: збережені процедури, цілісність даних і REST-інтеграції навколо них.",
       "На боці .NET — ASP.NET, WPF і WinForms з 2020 року, у навчальних проєктах і власних інструментах. Люблю API, які нудно викликати, і схеми, які нікого не дивують."
     ]
   },
@@ -79,6 +80,21 @@
   ],
   "projects": [
     {
+      "repo": "Blockify-Launcher/Blockify-Launcher", "name": "Blockify-Launcher", "language": "C#", "stars": 3, "icon": "cube",
+      "about": { "en": "Launcher built under the Blockify-Launcher organisation, with a shared library, BlockifyLib.", "uk": "Лаунчер в організації Blockify-Launcher зі спільною бібліотекою BlockifyLib." },
+      "tags": ["C#*"]
+    },
+    {
+      "repo": "PalmaLuv/WPFConverterMoney", "name": "WPFConverterMoney", "language": "C#", "stars": 0, "icon": "swap",
+      "about": { "en": "Currency and cryptocurrency converter in WPF, on the CoinCap API 2.0.", "uk": "Конвертер валют і криптовалют на WPF, на CoinCap API 2.0." },
+      "tags": ["C#*", "WPF*"]
+    },
+    {
+      "repo": "PalmaLuv/DES-Encryptor", "name": "DES-Encryptor", "language": "C#", "stars": 2, "icon": "lock",
+      "about": { "en": "DES encryption and decryption. Course work.", "uk": "Шифрування і розшифрування DES. Курсова робота." },
+      "tags": ["C#*"]
+    },
+    {
       "repo": "PalmaLuv/SteamGiftBot", "name": "SteamGiftBot", "language": "Python", "stars": 35, "icon": "gift",
       "about": { "en": "Automates your actions on SteamGifts: turn it on and let it enter giveaways for you.", "uk": "Автоматизує дії на SteamGifts: увімкнув — і він сам бере участь у роздачах." },
       "tags": ["Python", "Steam API"]
@@ -87,21 +103,6 @@
       "repo": "PalmaLuv/ASCII-Image-art", "name": "ASCII-Image-art", "language": null, "stars": 7, "icon": "image",
       "about": { "en": "Turns an image into ASCII art.", "uk": "Перетворює зображення на ASCII-арт." },
       "tags": ["Release build"]
-    },
-    {
-      "repo": "Blockify-Launcher/Blockify-Launcher", "name": "Blockify-Launcher", "language": "C#", "stars": 3, "icon": "cube",
-      "about": { "en": "Launcher built under the Blockify-Launcher organisation, with a shared library, BlockifyLib.", "uk": "Лаунчер в організації Blockify-Launcher зі спільною бібліотекою BlockifyLib." },
-      "tags": ["C#*"]
-    },
-    {
-      "repo": "PalmaLuv/DES-Encryptor", "name": "DES-Encryptor", "language": "C#", "stars": 2, "icon": "lock",
-      "about": { "en": "DES encryption and decryption. Course work.", "uk": "Шифрування і розшифрування DES. Курсова робота." },
-      "tags": ["C#*"]
-    },
-    {
-      "repo": "PalmaLuv/WPFConverterMoney", "name": "WPFConverterMoney", "language": "C#", "stars": 0, "icon": "swap",
-      "about": { "en": "Currency and cryptocurrency converter in WPF, on the CoinCap API 2.0.", "uk": "Конвертер валют і криптовалют на WPF, на CoinCap API 2.0." },
-      "tags": ["C#*", "WPF*"]
     },
     {
       "repo": "PalmaLuv/SnakeGame", "name": "SnakeGame", "language": "C++", "stars": 1, "icon": "snake",

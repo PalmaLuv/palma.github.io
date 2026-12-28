@@ -6,17 +6,28 @@
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="author" content="{{name}}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{canonical}}">
   <link rel="alternate" hreflang="en" href="{{site}}">
   <link rel="alternate" hreflang="uk" href="{{site}}uk/">
   <link rel="alternate" hreflang="x-default" href="{{site}}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{handle}}">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{canonical}}">
   <meta property="og:image" content="{{site}}img/site/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{title}}">
   <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:locale:alternate" content="{{og_locale_alt}}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{site}}img/site/og.jpg">
+  <meta name="twitter:image:alt" content="{{title}}">
   <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F2F3F7" media="(prefers-color-scheme: light)">
   <link rel="icon" href="{{root}}img/icon.png">
@@ -143,12 +154,13 @@
     <div class="proj-grid reveal">
       {{project_cards}}
     </div>
+    <p class="proj-note" id="stars-note" data-asof="{{stars_asof}}" role="status" hidden></p>
   </section>
 
   <!-- activity: two calendars -->
   <section class="section" id="activity">
     <div class="sec-head reveal"><h2>{{activity_h}}</h2><p class="lede">{{activity_lede}}</p></div>
-    <div class="clay heat reveal" data-source="leetcode" data-what="submissions">
+    <div class="clay heat reveal" data-source="leetcode" data-what="submissions" data-profile="{{leetcode_url}}">
       <div class="heat-top">
         <p class="heat-title"><span class="heat-name">{{lc_title}}</span> <span class="heat-summary">{{heat_loading}}</span></p>
         <div class="years" role="tablist" aria-label="Year"></div>
@@ -165,7 +177,7 @@
         <span class="legend">{{less}} <i class="c l0"></i><i class="c l1"></i><i class="c l2"></i><i class="c l3"></i><i class="c l4"></i> {{more}}</span>
       </div>
     </div>
-    <div class="clay heat gh reveal" data-source="github" data-what="contributions">
+    <div class="clay heat gh reveal" data-source="github" data-what="contributions" data-profile="{{github_url}}">
       <div class="heat-top">
         <p class="heat-title"><span class="heat-name">{{gh_title}}</span> <span class="heat-summary">{{heat_loading}}</span></p>
         <div class="years" role="tablist" aria-label="Year"></div>
@@ -185,7 +197,7 @@
     <div class="stats reveal">
       <div class="clay stat"><div class="n">{{lc_all}}</div><div class="l">{{stat_solved}}</div></div>
       <div class="clay stat"><div class="n">{{lc_mssql}}</div><div class="l">{{stat_sql}}</div></div>
-      <div class="clay stat"><div class="n">{{lc_cs}}<sup>C#</sup></div><div class="l">{{stat_cs}}</div></div>
+      <div class="clay stat"><div class="n">{{lc_cs}}</div><div class="l">{{stat_cs}}</div></div>
     </div>
   </section>
 

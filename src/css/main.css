@@ -266,6 +266,8 @@ svg { display: block; }
 .stars svg { width: 12px; height: 12px; color: #FFB347; }
 .proj p { font-size: 13.5px; line-height: 1.55; color: var(--text2); flex: 1; }
 
+.proj-note { margin-top: 12px; font-size: 12.5px; color: var(--text2); }
+
 /* submission calendar, GitHub style */
 .heat { padding: 20px 22px 18px; margin-bottom: 14px; --cell: 12px; --gap: 3px; }
 .heat:hover { transform: none; }
@@ -297,7 +299,6 @@ svg { display: block; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .stat { padding: 22px 24px; }
 .stat .n { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
-.stat .n sup { font-size: .4em; color: var(--brand); font-weight: 700; margin-left: 2px; }
 .stat .l { font-size: 13.5px; color: var(--text2); margin-top: 8px; }
 
 .contact { padding: clamp(28px, 5vw, 56px); border-radius: var(--r-lg); position: relative; overflow: hidden; }
@@ -332,6 +333,16 @@ svg { display: block; }
 .heat.gh .c.l4 { background: #7DE8A6; border-color: #7DE8A6; }
 .heat-name { font-weight: 800; margin-right: 6px; }
 .heat-summary { font-weight: 500; color: var(--text2); }
+
+/* ---------- loading and failed states ---------- */
+.years { min-height: 32px; }
+.heat.failed .heat-grid { opacity: .35; }
+.heat.failed .heat-note { display: inline-flex; gap: 16px; flex-wrap: wrap; }
+.heat.failed .heat-note > * { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .heat.loading .heat-grid, .stars .loading { animation: pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse { from { opacity: .9 } to { opacity: .35 } }
+}
 
 /* ---------- command palette ---------- */
 .palette { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; place-items: start center; padding: clamp(60px, 14vh, 140px) 16px 16px; }
