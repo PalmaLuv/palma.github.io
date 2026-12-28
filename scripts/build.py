@@ -212,7 +212,11 @@ def build_index(lang, profile, strings, lc, gh):
         "jsonld": jsonld_person(profile, site),
         "i18n_json": json.dumps({k: v for k, v in t.items()}, ensure_ascii=False),
     })
-    out = render((TEMPLATES / "index.html").read_text(encoding="utf-8"), ctx)
+    template = (TEMPLATES / "index.html").read_text(encoding="utf-8")
+    if not profile.get("show_leetcode_activity", True):
+        template = re.sub(r"[ \t]*<!-- leetcode -->.*?<!-- /leetcode -->\n", "", template, flags=re.S)
+        ctx["activity_lede"] = t["activity_lede_github"]
+    out = render(template, ctx)
     target = SRC / ("index.html" if lang == "en" else "uk/index.html")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(out, encoding="utf-8")

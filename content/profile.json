@@ -9,6 +9,7 @@
   "repo": "https://github.com/PalmaLuv/palma.github.io",
   "email": null,
   "telegram": null,
+  "show_leetcode_activity": false,
   "links": [
     { "label": "GitHub", "url": "https://github.com/PalmaLuv", "icon": "github" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/palmaluv/", "icon": "linkedin" },
